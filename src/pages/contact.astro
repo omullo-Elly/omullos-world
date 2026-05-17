@@ -1,0 +1,195 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+const contacts = [
+  {
+    label: "Email",
+    value: "omulloelly162@gmail.com",
+    icon: "✉️",
+    href: "cgerutoannaan@gmail.com",
+    description: "Best for project inquiries",
+  },
+  {
+    label: "WhatsApp",
+    value: "Chat instantly",
+    icon: "💬",
+    href: "https://wa.me/254102992801",
+    description: "Fast responses",
+  },
+  {
+    label: "GitHub",
+    value: "@omullo",
+    icon: "⌨️",
+    href: "https://github.com/omullo-Elly",
+    description: "See my code",
+  },
+];
+---
+
+<Layout title="Contact | Sir Elly">
+
+  <!-- Background -->
+  <div class="fixed inset-0 -z-50 bg-black">
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(250,204,21,0.08),transparent_40%)]"></div>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav class="fixed inset-x-0 top-0 z-50 border-b border-white/5 bg-black/40 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
+
+      <a href="/" class="text-xl font-black tracking-tight text-white hover:text-yellow-400 transition-colors">
+        Sir Elly
+      </a>
+
+      <div class="hidden md:flex items-center gap-8">
+        <a href="/work" class="text-xs uppercase tracking-[0.25em] text-zinc-500 hover:text-yellow-400">Work</a>
+        <a href="/archive" class="text-xs uppercase tracking-[0.25em] text-zinc-500 hover:text-yellow-400">Archive</a>
+        <a href="/about" class="text-xs uppercase tracking-[0.25em] text-zinc-500 hover:text-yellow-400">About</a>
+
+        <a href="/contact"
+          class="rounded-full bg-yellow-400 px-5 py-2 text-xs font-black uppercase tracking-[0.2em] text-black hover:scale-105 transition-all">
+          Hire Me
+        </a>
+      </div>
+
+    </div>
+  </nav>
+
+  <main class="relative px-6 pb-24 pt-36 text-white">
+
+    <div class="mx-auto max-w-6xl">
+
+      <!-- HERO -->
+      <section class="mb-20 max-w-3xl">
+
+        <p class="text-xs uppercase tracking-[0.35em] text-yellow-400">
+          Get In Touch
+        </p>
+
+        <h1 class="mt-6 text-5xl font-black leading-none tracking-tight sm:text-7xl">
+          Let’s Build
+          <span class="block bg-gradient-to-r from-yellow-200 via-yellow-400 to-yellow-600 bg-clip-text text-transparent">
+            Something Real.
+          </span>
+        </h1>
+
+        <p class="mt-8 text-lg leading-relaxed text-zinc-400">
+          Whether it's a startup idea, an Android app, or a system that needs building —
+          I’m open to collaborations, freelance work, and serious product conversations.
+        </p>
+
+      </section>
+
+      <!-- CONTACT GRID -->
+      <section class="grid grid-cols-1 gap-6 md:grid-cols-3 mb-24">
+
+        {contacts.map((c) => (
+          <a
+            href={c.href}
+            target="_blank"
+            class="group relative overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.03] p-8 backdrop-blur-xl transition-all duration-500 hover:-translate-y-2 hover:border-yellow-400/30"
+          >
+
+            <!-- glow -->
+            <div class="absolute inset-0 bg-gradient-to-br from-yellow-400/10 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+
+            <div class="relative z-10">
+
+              <div class="text-4xl">{c.icon}</div>
+
+              <p class="mt-6 text-xs uppercase tracking-[0.3em] text-zinc-500">
+                {c.label}
+              </p>
+
+              <p class="mt-2 text-lg font-bold text-white group-hover:text-yellow-300 transition-colors">
+                {c.value}
+              </p>
+
+              <p class="mt-3 text-sm text-zinc-500">
+                {c.description}
+              </p>
+
+            </div>
+
+          </a>
+        ))}
+
+      </section>
+
+      <!-- FORM SECTION -->
+      <section class="rounded-[2rem] border border-white/10 bg-white/[0.03] p-10 backdrop-blur-xl">
+
+        <p class="text-xs uppercase tracking-[0.35em] text-yellow-400 mb-10">
+          Send a Message
+        </p>
+
+        <form
+          <form action="https://formspree.io/f/xkoenwlj" method="POST"
+          method="POST"
+          class="space-y-8"
+        >
+
+          <!-- Name + Email -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+            <input
+              type="text"
+              name="name"
+              placeholder="Your Name"
+              class="w-full rounded-2xl border border-white/10 bg-black/40 px-6 py-4 text-white placeholder-zinc-600 focus:border-yellow-400 outline-none"
+            />
+
+            <input
+              type="email"
+              name="email"
+              placeholder="Your Email"
+              class="w-full rounded-2xl border border-white/10 bg-black/40 px-6 py-4 text-white placeholder-zinc-600 focus:border-yellow-400 outline-none"
+            />
+
+          </div>
+
+          <!-- Service -->
+          <select
+            name="service"
+            class="w-full rounded-2xl border border-white/10 bg-black/40 px-6 py-4 text-white focus:border-yellow-400 outline-none"
+          >
+            <option value="">What do you need built?</option>
+            <option value="android">Android App Development</option>
+            <option value="web">Web Development</option>
+            <option value="fintech">M-Pesa / Fintech Integration</option>
+            <option value="consulting">Technical Consulting</option>
+            <option value="other">Other</option>
+          </select>
+
+          <!-- Message -->
+          <textarea
+            name="message"
+            rows="6"
+            placeholder="Describe your idea, problem, or project..."
+            class="w-full rounded-2xl border border-white/10 bg-black/40 px-6 py-4 text-white placeholder-zinc-600 focus:border-yellow-400 outline-none resize-none"
+          ></textarea>
+
+          <!-- Submit -->
+          <button
+            type="submit"
+            class="rounded-full bg-yellow-400 px-8 py-4 text-sm font-black uppercase tracking-[0.2em] text-black hover:scale-105 transition-all"
+          >
+            Send Message →
+          </button>
+
+        </form>
+
+      </section>
+
+      <!-- TRUST LINE -->
+      <section class="mt-20 text-center">
+
+        <p class="text-zinc-600 text-sm">
+          Typically responds within 24–48 hours • Based in Nairobi, Kenya
+        </p>
+
+      </section>
+
+    </div>
+  </main>
+</Layout>

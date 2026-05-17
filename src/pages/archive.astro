@@ -1,0 +1,285 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+const moments = [
+  {
+    category: "Win",
+    date: "2024",
+    title: "Built My First Android App",
+    story:
+      "MarketHub became the moment everything changed. Seeing my own app running on a physical device made software engineering feel real for the first time.",
+    emoji: "🏆",
+    glow: "from-yellow-500/20 via-yellow-500/5 to-transparent",
+    border: "border-yellow-400/20",
+  },
+
+  {
+    category: "Project",
+    date: "2024",
+    title: "TransitLink Launch",
+    story:
+      "I built TransitLink to solve a real Nairobi problem — helping commuters understand routes, fares, and movement across the city more transparently.",
+    emoji: "🚌",
+    glow: "from-blue-500/20 via-cyan-500/5 to-transparent",
+    border: "border-blue-400/20",
+  },
+
+  {
+    category: "Milestone",
+    date: "2024",
+    title: "Started Building For Africa",
+    story:
+      "I stopped building generic projects and started engineering systems specifically designed for African realities — local payments, infrastructure, and ambition.",
+    emoji: "🌍",
+    glow: "from-green-500/20 via-emerald-500/5 to-transparent",
+    border: "border-green-400/20",
+  },
+
+  {
+    category: "Project",
+    date: "2025",
+    title: "AfriWork Vision",
+    story:
+      "A freelance ecosystem designed around African talent. Not an imitation of foreign platforms — but something native to the continent itself.",
+    emoji: "💼",
+    glow: "from-orange-500/20 via-amber-500/5 to-transparent",
+    border: "border-orange-400/20",
+  },
+
+  {
+    category: "Vision",
+    date: "2025",
+    title: "EduBridge Was Born",
+    story:
+      "The idea of connecting mentorship, opportunity, and skill-sharing across East Africa became the foundation for my most ambitious platform yet.",
+    emoji: "🎓",
+    glow: "from-purple-500/20 via-fuchsia-500/5 to-transparent",
+    border: "border-purple-400/20",
+  },
+
+  {
+    category: "Lifestyle",
+    date: "Always",
+    title: "Nature, Music & Nairobi",
+    story:
+      "Beyond tech, I enjoy nature, music, night drives, deep conversations, and Nairobi street food culture — especially smocha and mutura after long coding sessions.",
+    emoji: "🌃",
+    glow: "from-pink-500/20 via-rose-500/5 to-transparent",
+    border: "border-pink-400/20",
+  },
+];
+
+const categories = [
+  "All",
+  "Win",
+  "Project",
+  "Milestone",
+  "Vision",
+  "Lifestyle",
+];
+---
+
+<Layout title="Archive | Sir Elly">
+
+  <!-- Background -->
+  <div class="fixed inset-0 -z-50 bg-black">
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(250,204,21,0.08),transparent_35%)]"></div>
+  </div>
+
+  <!-- Navbar -->
+  <nav
+    class="fixed inset-x-0 top-0 z-50 border-b border-white/5 bg-black/40 backdrop-blur-xl"
+  >
+    <div
+      class="mx-auto flex max-w-7xl items-center justify-between px-6 py-5"
+    >
+
+      <!-- Logo -->
+      <a
+        href="/"
+        class="text-xl font-black tracking-tight text-white transition-colors hover:text-yellow-400"
+      >
+        Sir Elly
+      </a>
+
+      <!-- Nav -->
+      <div class="hidden items-center gap-8 md:flex">
+
+        <a
+          href="/work"
+          class="text-xs font-semibold uppercase tracking-[0.25em] text-zinc-500 transition-colors hover:text-yellow-400"
+        >
+          Work
+        </a>
+
+        <a
+          href="/archive"
+          class="text-xs font-semibold uppercase tracking-[0.25em] text-yellow-400"
+        >
+          Archive
+        </a>
+
+        <a
+          href="/about"
+          class="text-xs font-semibold uppercase tracking-[0.25em] text-zinc-500 transition-colors hover:text-yellow-400"
+        >
+          About
+        </a>
+
+        <a
+          href="/contact"
+          class="rounded-full bg-yellow-400 px-5 py-2 text-xs font-black uppercase tracking-[0.2em] text-black transition-all duration-300 hover:scale-105 hover:bg-yellow-300"
+        >
+          Hire Me
+        </a>
+
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main -->
+  <main class="relative overflow-hidden px-6 pb-24 pt-36 text-white">
+
+    <div class="mx-auto max-w-6xl">
+
+      <!-- Hero -->
+      <section class="mb-24 max-w-4xl">
+
+        <div
+          class="mb-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 backdrop-blur-md"
+        >
+          <div class="h-2 w-2 rounded-full bg-yellow-400"></div>
+
+          <span
+            class="text-[11px] font-semibold uppercase tracking-[0.3em] text-zinc-400"
+          >
+            Personal Archive
+          </span>
+        </div>
+
+        <h1
+          class="text-5xl font-black leading-none tracking-tight sm:text-7xl lg:text-8xl"
+        >
+          My World.
+          <span
+            class="block bg-gradient-to-r from-yellow-200 via-yellow-400 to-yellow-600 bg-clip-text text-transparent"
+          >
+            Documented.
+          </span>
+        </h1>
+
+        <p
+          class="mt-8 max-w-2xl text-base leading-relaxed text-zinc-400 sm:text-lg"
+        >
+          A timeline of moments, projects, lessons, memories, and milestones —
+          documenting the journey of building, learning, travelling, and
+          becoming.
+        </p>
+
+      </section>
+
+      <!-- Filter -->
+      <section class="mb-20 flex flex-wrap gap-4">
+
+        {categories.map((cat, i) => (
+          <button
+            class={`rounded-full px-5 py-3 text-[11px] font-bold uppercase tracking-[0.25em] transition-all duration-300
+            ${
+              i === 0
+                ? "bg-yellow-400 text-black"
+                : "border border-white/10 bg-white/[0.03] text-zinc-500 hover:border-yellow-400/20 hover:text-yellow-300"
+            }`}
+          >
+            {cat}
+          </button>
+        ))}
+
+      </section>
+
+      <!-- Timeline -->
+      <section class="relative">
+
+        <!-- Line -->
+        <div
+          class="absolute left-[22px] top-0 bottom-0 hidden w-px bg-gradient-to-b from-yellow-400/30 via-zinc-800 to-transparent md:block"
+        ></div>
+
+        <div class="space-y-10">
+
+          {moments.map((moment) => (
+            <article class="group relative flex gap-6 md:gap-10">
+
+              <!-- Dot -->
+              <div
+                class="relative z-10 hidden h-11 w-11 flex-shrink-0 items-center justify-center rounded-full border border-white/10 bg-zinc-950 text-xl transition-all duration-300 group-hover:border-yellow-400/30 md:flex"
+              >
+                {moment.emoji}
+              </div>
+
+              <!-- Card -->
+              <div
+                class={`relative flex-1 overflow-hidden rounded-[2rem] border ${moment.border} bg-white/[0.03] p-8 backdrop-blur-xl transition-all duration-500 hover:-translate-y-1 hover:border-yellow-400/30`}
+              >
+
+                <!-- Glow -->
+                <div
+                  class={`absolute inset-0 bg-gradient-to-br ${moment.glow} opacity-0 transition-opacity duration-500 group-hover:opacity-100`}
+                ></div>
+
+                <!-- Content -->
+                <div class="relative z-10">
+
+                  <!-- Meta -->
+                  <div class="mb-5 flex items-center gap-3">
+
+                    <span
+                      class="rounded-full border border-yellow-400/10 bg-yellow-400/5 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.25em] text-yellow-300"
+                    >
+                      {moment.category}
+                    </span>
+
+                    <span class="text-zinc-700">•</span>
+
+                    <span class="text-sm text-zinc-500">
+                      {moment.date}
+                    </span>
+
+                  </div>
+
+                  <!-- Title -->
+                  <h2
+                    class="text-2xl font-black tracking-tight text-white transition-colors duration-300 group-hover:text-yellow-300 md:text-3xl"
+                  >
+                    {moment.title}
+                  </h2>
+
+                  <!-- Story -->
+                  <p
+                    class="mt-5 max-w-2xl text-sm leading-relaxed text-zinc-400 md:text-base"
+                  >
+                    {moment.story}
+                  </p>
+
+                </div>
+              </div>
+            </article>
+          ))}
+
+        </div>
+
+      </section>
+
+      <!-- Footer -->
+      <section class="mt-24 text-center">
+
+        <p
+          class="text-xs uppercase tracking-[0.35em] text-zinc-600"
+        >
+          More memories still loading...
+        </p>
+
+      </section>
+
+    </div>
+  </main>
+</Layout>
